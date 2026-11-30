@@ -1,13 +1,17 @@
 package command
 
-var triggerWords = []string{"nixie", "ニキシ", "にきし", "ねえさん"}
-var triggerPrefixes = []string{"n!"}
+
+
+
+type Reader struct {
+	TriggerWords    []string
+	TriggerPrefixes []string
+}
 
 // command.Context
 type Context struct {
-    CmdIsDetected bool
-	Options     []optionBody
-	TriggerInfo triggerBody
+	// TrigerInfo triggerBody
+	Options    []optionBody
 }
 
 // option
@@ -18,17 +22,18 @@ type optionBody struct {
 
 type optionID int
 
-const(
-    AI optionID = iota
-	PING 
+const (
+	AI optionID = iota
+	PING
 	THINK
 	NOTFOUND
 )
 
 // trigger
 type triggerBody struct {
-	Type TriggerType
-	Key  string
+	Detected bool
+	Type     TriggerType
+	Key      string
 }
 
 type TriggerType int

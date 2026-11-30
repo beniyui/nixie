@@ -3,20 +3,21 @@ package command
 import "strings"
 
 //call this func from parser
-func hasTrigger(rawString string) (hasTrigger bool, trig triggerBody) {
-	s := strings.ToLower(rawString)
-	if b, trig := hasTriggerWord(s); b == true {
-		return true, triggerBody{Type: WORD, Key: trig}
+func readTrigger(rawStr string, rdr Reader) triggerBody {
+	str := strings.ToLower(rawStr)
+
+	if b, trig := hasTriggerWord(str, rdr.TriggerWords); b == true {
+		return triggerBody{Detected: true, Type: WORD, Key: trig}
 	}
-	if b, trig := hasTriggerPrefix(s); b == true {
-		return true, triggerBody{Type: PREFIX, Key: trig}
+	if b, trig := hasTriggerPrefix(str, rdr.TriggerPrefixes); b == true {
+		return triggerBody{Detected: true, Type: PREFIX, Key: trig}
 	}
-	return false, triggerBody{Type: 0, Key: ""}
+	return triggerBody{Type: 0, Key: ""}
 }
 
-func hasTriggerWord(trg string) (exist bool, trigger string) {
-	for _, key := range triggerWords {
-		if strings.Contains(trg, key) {
+func hasTriggerWord(str string, trigW []string) (exist bool, trigger string) {
+	for _, key := range trigW {
+		if strings.Contains(str, key) {
 			// exit = true
 			return true, key
 		}
@@ -24,10 +25,10 @@ func hasTriggerWord(trg string) (exist bool, trigger string) {
 	return false, ""
 }
 
-func hasTriggerPrefix(trg string) (exist bool, trigger string) {
-	for i, key := range triggerPrefixes {
-		if strings.HasPrefix(trg, key) {
-			return true, triggerPrefixes[i]
+func hasTriggerPrefix(str string, trigP []string) (exist bool, trigger string) {
+	for _, key := range trigP {
+		if strings.HasPrefix(str, key) {
+			return true, key
 		}
 	}
 	return false, ""

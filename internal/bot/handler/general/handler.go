@@ -7,7 +7,22 @@ import (
 )
 
 func handler(s *discordgo.Session, m *discordgo.MessageCreate) error {
-	cmdCont, err := command.Listener(m.Content)
+	rdr := command.NewReader()
+	rdr.TriggerWords = []string{"nixie", "ニキシ", "にきし", "ねえさん"}
+	rdr.TriggerPrefixes = []string{"n!"}
+	
+	hasTrigger, cmd, err := rdr.Read(m.ContentWithMentionsReplaced())
+	if !hasTrigger {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	
+	err = serviceManager(s, m, cmd)
+	if err != nil {
+		return err
+	}
 
 	return nil
 }
