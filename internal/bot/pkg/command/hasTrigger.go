@@ -3,16 +3,16 @@ package command
 import "strings"
 
 //call this func from parser
-func readTrigger(rawStr string, rdr Reader) triggerBody {
+func readTrigger(rawStr string, rdr Reader) (detected bool, TriggerType TriggerType, key string) {
 	str := strings.ToLower(rawStr)
 
 	if b, trig := hasTriggerWord(str, rdr.TriggerWords); b == true {
-		return triggerBody{Detected: true, Type: WORD, Key: trig}
+		return true, WORD, trig
 	}
 	if b, trig := hasTriggerPrefix(str, rdr.TriggerPrefixes); b == true {
-		return triggerBody{Detected: true, Type: PREFIX, Key: trig}
+		return true, PREFIX, trig
 	}
-	return triggerBody{Type: 0, Key: ""}
+	return false, 0, ""
 }
 
 func hasTriggerWord(str string, trigW []string) (exist bool, trigger string) {

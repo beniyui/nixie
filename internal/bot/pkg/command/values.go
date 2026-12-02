@@ -30,7 +30,7 @@ const (
 )
 
 // trigger
-type triggerBody struct {
+type triggerInfoBody struct {
 	Detected bool
 	Type     TriggerType
 	Key      string

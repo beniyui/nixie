@@ -1,6 +1,6 @@
-this is config files reader.
-primary.go, read required values for booting.
-so i made it errors in primary means fatal.
-in secondary.go is not so. it just displays them.
-
+this is config files container.
 the direcctry "assets" is embed files.
+
+primary.go, read required values for booting.
+so an error in primary means a fatal error.
+in secondary.go is not so. it just displays them. may be deleted when you read this.

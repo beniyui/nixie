@@ -1,10 +1,9 @@
 package config
 
-
-
 import (
 	"bufio"
 	"fmt"
+
 	"os"
 	"path/filepath"
 
@@ -59,10 +58,10 @@ var ArtsCont artValues
 var PromptCont instValues
 
 // the handler for setup these containeres
-func Init() error {
+func Init(c Context) error {
 	var err error
 
-	err = EnvCont.envSetup()
+	err = EnvCont.envSetup(c)
 	if err != nil {
 		return fmt.Errorf("envSetup: %v", err)
 	}
@@ -75,7 +74,7 @@ func Init() error {
 	return nil
 }
 
-func (e *envValues) envSetup() error {
+func (e *envValues) envSetup(c Context) error {
 
 	//get executable path
 	exePath, err := os.Executable()
@@ -85,7 +84,7 @@ func (e *envValues) envSetup() error {
 	exedir := filepath.Dir(exePath)
 
 	//load the env file with godotenv
-	envPath := filepath.Join(exedir, ".env")
+	envPath := filepath.Join("assets", "ENV.env")
 	if err := godotenv.Load(envPath); err != nil {
 		return fmt.Errorf("godotenv.Load failed. envファイルはどこだよ: %v", err)
 	}
@@ -97,7 +96,7 @@ func (e *envValues) envSetup() error {
 	}
 
 	*e = envValues{
-		Server:     os.Getenv("SERVER"),
+		Server:     string(c.ServerID),
 		ArtVersion: os.Getenv("ART_VERSION"),
 		Version:    os.Getenv("VERSION"),
 		Token:      os.Getenv("TOKEN"),
@@ -151,7 +150,7 @@ func envCheck() error {
 	var missings []string
 	for _, key := range envReqKeys {
 		v, ok := os.LookupEnv(key)
-		if !ok ||v == ""{
+		if !ok || v == "" {
 			missings = append(missings, key)
 		}
 	}
