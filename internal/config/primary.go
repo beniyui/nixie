@@ -84,7 +84,7 @@ func (e *envValues) envSetup(c Context) error {
 	exedir := filepath.Dir(exePath)
 
 	//load the env file with godotenv
-	envPath := filepath.Join("assets", "ENV.env")
+	envPath := filepath.Join("assets", ".env")
 	if err := godotenv.Load(envPath); err != nil {
 		return fmt.Errorf("godotenv.Load failed. envファイルはどこだよ: %v", err)
 	}

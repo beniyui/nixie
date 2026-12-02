@@ -1,8 +1,5 @@
 package command
 
-
-
-
 type Reader struct {
 	TriggerWords    []string
 	TriggerPrefixes []string
@@ -10,24 +7,34 @@ type Reader struct {
 
 // command.Context
 type Context struct {
-	// TrigerInfo triggerBody
-	Options    []optionBody
+	TriggerDetected bool
+	Options         []OptionBody
 }
 
 // option
-type optionBody struct {
-	ID  optionID
+type OptionBody struct {
+	ID  string
 	Arg string
 }
 
-type optionID int
+// const (
+// 	AI optionID = iota
+// 	PING
+// 	THINK
+// 	NOTFOUND
+// )
 
-const (
-	AI optionID = iota
-	PING
-	THINK
-	NOTFOUND
-)
+var OptionList = optionListBody{
+	AI:    "ai",
+	PING:  "ping",
+	THINK: "think",
+}
+
+type optionListBody struct {
+	AI    string
+	PING  string
+	THINK string
+}
 
 // trigger
 type triggerInfoBody struct {
