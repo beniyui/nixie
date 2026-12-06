@@ -7,5 +7,5 @@ import (
 
 func main() {
 	s := config.ServerList
-	handler.Operation(config.Context{ServerID: s.TEST.ID})
+	handler.Run(config.Context{ServerID: s.TEST.ID})
 }

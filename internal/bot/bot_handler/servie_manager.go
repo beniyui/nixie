@@ -2,22 +2,21 @@ package bot_handler
 
 import (
 	"fmt"
-	"nixie/internal/bot/pkg/command"
+	"nixie/internal/bot/pkg/commandORIGIN"
 
 	"github.com/bwmarrin/discordgo"
 )
-    var ID = command.OptionList
-func serviceManager(s *discordgo.Session, m *discordgo.MessageCreate, inputedCmdContext command.Context) error {
 
-    
-    if len(inputedCmdContext.Options) == 0 {
+var ID = commandORIGIN.OptionIDlist
+
+func serviceManager(s *discordgo.Session, m *discordgo.MessageCreate, inputc commandORIGIN.Context) error {
+
+	if len(inputc.Options) == 0 {
 		return fmt.Errorf("there is no options")
 	}
-	opt := OptionsTidyUPer()
+	opt := OptionsTidyUPer(inputc)
 
-
-	
-	if inputedCmdContext.Options[0].ID == ID.PING {
+	if opt[0].ID == ID.PING {
 		s.ChannelMessageSend(m.ChannelID, "pong!")
 		return nil
 	}
@@ -25,6 +24,9 @@ func serviceManager(s *discordgo.Session, m *discordgo.MessageCreate, inputedCmd
 	return nil
 }
 
-func OptionsTidyUPer() []command.OptionBody {
-    
+func OptionsTidyUPer(commandORIGIN.Context) []commandORIGIN.OptionBody {
+	return []commandORIGIN.OptionBody{
+		commandORIGIN.OptIDlist.PING,
+		// Add other fields as necessary
+	}
 }

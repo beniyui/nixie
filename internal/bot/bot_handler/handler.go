@@ -1,13 +1,13 @@
 package bot_handler
 
 import (
-	"nixie/internal/bot/pkg/command"
+	"nixie/internal/bot/pkg/commandORIGIN"
 
 	"github.com/bwmarrin/discordgo"
 )
 
-func handler(s *discordgo.Session, m *discordgo.MessageCreate) error {
-	rdr := command.NewReader()
+func MesseageCreate(s *discordgo.Session, m *discordgo.MessageCreate) error {
+	rdr := commandORIGIN.NewReader()
 	rdr.TriggerWords = []string{"nixie", "ニキシ", "にきし", "ねえさん"}
 	rdr.TriggerPrefixes = []string{"n!"}
 	cmd, err := rdr.Read(m.ContentWithMentionsReplaced())
